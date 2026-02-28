@@ -89,44 +89,53 @@ dependency between objects.
 
 ## Level 3
 
-### Exercise 1 - Strategy Pattern: Report Generation System:
+### Exercise 1 - Decorator Pattern: Bubble Tea Customization System:
 
 - Overview
-Implementation of a flexible report generation system that can produce documents in multiple 
-formats (CSV, JSON, HTML, XML, PDF, Excel, Word) using the Strategy design pattern. The system 
-demonstrates how to encapsulate different algorithms (report formats) behind a common interface, 
-allowing them to be interchangeable at runtime.
+Implementation of a customizable bubble tea ordering system that allows adding various ingredients and 
+toppings using the Decorator design pattern. The system demonstrates how to dynamically add responsibilities 
+(ingredients) to objects (beverages) without modifying their structure, providing a flexible alternative to 
+subclassing for extending functionality.
 
 - Features
-1. Generate reports in 7 different formats: CSV, JSON, HTML, XML, PDF, Excel, Word
-2. Easily switch between formats without modifying existing code
-3. Add new report formats without changing the core service
-4. Demonstrate low coupling between the report service and specific implementations
-5. Show runtime strategy switching capability
+1. Start with 3 different tea bases: Latte (🥛), Matcha (🍵), and Tea (🌿)
+2. Add 4 types of customizable ingredients: Ice (🧊), Sugar (🍬), Tapioca (🥥), and Flavor shots (🍓)
+3. Dynamically calculate final price based on base + all selected ingredients
+4. Build complete beverage descriptions that list all components
+5. Add multiple flavors with cumulative pricing (+0.60€ per flavor)
+6. Combine any number of ingredients in any ordery
 
 - Technical Implementation
-1. Strategy Pattern Components:
-a. Strategy Interface: ReportStrategy defines the contract with generate(String data, String outputPath) method
-b. Concrete Strategies: Seven implementations, one for each format:
-- CsvReportStrategy - Generates comma-separated value files
-- JsonReportStrategy - Creates JSON formatted documents
-- HtmlReportStrategy - Produces HTML web pages
-- XmlReportStrategy - Generates XML structured data
-- PdfReportStrategy - Creates PDF documents (simulated)
-- ExcelReportStrategy - Produces spreadsheet files (simulated)
-- WordReportStrategy - Creates word processing documents (simulated)
-c. Context Class: ReportService accepts any strategy and delegates report generation
+a. Component Interface: BubbleTea defines the contract with methods:
+		- String getDescription() - Returns complete beverage description
+		- double getCost() - Returns total price with all additions
+b. Concrete Components: Three base implementations, one for each tea type:
+- LatteBase - Base price: 3.50€, description: "🥛 Latte Bubble Tea"
+- MatchaBase - Base price: 3.20€, description: "🍵 Matcha Bubble Tea"
+- TeaBase - Base price: 3.00€, description: "🌿 Tea Bubble Tea"
+c. Decorator Base Class: BubbleTeaDecorator maintains reference to 
+wrapped object
+c. Decorator Base Class: BubbleTeaDecorator maintains reference to wrapped object
+d. Concrete Decorators: Four implementations with their respective additions:
+- Ice - Adds 0.25€ and " + 🧊 Ice" to description
+- Sugar - Adds 0.30€ and " + 🍬 Sugar" to description
+- Tapioca - Adds 0.50€ and " + 🥥 Tapioca" to description
+- Flavor - Adds 0.60€ per flavor and " + Flavor: [name]" to description
+
 
 - Package Structure:
-1. interfaces/ - Contains the ReportStrategy interface
-2. impl/ - Houses all concrete strategy implementations
-3. service/ - Contains ReportService (context class)
+1. bubbletea/ - Contains the BubbleTea interface
+2. bubbletea/bases/ - Houses all base implementations (LatteBase, MatchaBase, TeaBase)
+3. bubbletea/decorators/ - Contains decorator base class and all concrete decorators
 
 - Testing:
-1. Unit Tests: Each strategy has its own test verifying file creation and content format
-2. Service Tests: Demonstrate the service working with any strategy implementation
-3. Runtime Switching: Tests show changing strategies dynamically
-4. Extensibility Demo: Test showing new strategies can be added without modifying existing code
+1. Unit Tests: Each decorator can be tested independently verifying price addition and 
+description modification
+2. Combination Tests: Tests with multiple decorators in different orders
+3. Price Calculation: Verify cumulative pricing works correctly (e.g., two flavors = +1.20€)
+4. Description Building: Ensure descriptions correctly show all added ingredients in order
+5. Extensibility Demo: Show that new ingredients can be added by creating new decorator 
+classes without modifying existing code
 
 ## Technologies Used
 - Language: Java
@@ -134,15 +143,11 @@ c. Context Class: ReportService accepts any strategy and delegates report genera
 - Version Control: Git
 
 ## Development Notes
-- Configured **IntelliJ Live Template** (custom "Patterns" group) for automatic Singleton code generation
+- Configured **IntelliJ Live Template** (custom "Patterns" group) for automatic Singleton 
+code generation
 - Built with **Maven** for dependency management
 - Unit tests implemented with **JUnit 5** to verify:
-  - Singleton behavior (single instance)
-  - Command addition and removal
-  - Exception handling (empty history)
-  - History display functionality
-
 
 ### Setup
-1. Clone the repository: https://github.com/ecantosf/Tasca-S3.01-Patterns-1.git
+1. Clone the repository: https://github.com/ecantosf/Tasca-S3.03-Patterns-2.git
 2. Open the project with IntelliJ IDEA.
