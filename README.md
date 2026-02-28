@@ -44,31 +44,48 @@ of properties.
  
 ## Level 2
 
-### Exercise 1 - Abstract Factory: Contact Formatter
+### Exercise 1 - Observer: Stock Market Notification System
 
 - Overview
-Implementation of a contact management system that automatically formats addresses and phone numbers 
-according to the country of origin, using the Abstract Factory design pattern to create families of 
-related contact objects without specifying their concrete classes.
+Implementation of a stock market monitoring system that automatically notifies registered brokerage agencies 
+whenever stock values change (up or down), using the Observer design pattern to establish a one-to-many 
+dependency between objects.
 
 - Features
-1. Create properly formatted addresses based on country-specific conventions
-2. Generate phone numbers with correct international prefixes and local formats
-3. Support for multiple countries (Spain and USA initially)
-4. Easily extensible to add new countries without modifying existing code
+1. Dynamic subscription and unsubscription of brokerage agencies as observers
+2. Automatic notification to all subscribed agencies when stock market fluctuates
+3. Clear console output indicating whether the market went UP or DOWN with the new value
+4. Real-time updates without coupling the subject to specific observer implementations
 
 - Technical Implementation
-1. Abstract Factory Pattern:
-	a. ContactFactory (abstract factory) defines the interface for creating address and phone objects
-	b. SpainContactFactory and USAContactFactory (concrete factories) implement country-specific creations
-2. Abstract Products:
-	a. Address interface with getFormattedAddress() method
-	b. Phone interface with getFormattedPhone() method
-3. Concrete Products:
-	a. SpainAddress, SpainPhone with Spanish formatting rules
-	b. USAAddress, USAPhone with US formatting rules
-4. Client: Contact class uses factories without knowing concrete implementations
-5. Testing: JUnit 5 tests verify correct formatting for both countries
+1. Subject (Observable):
+	a. StockAgent maintains a list of observers and provides methods to attach, detach, and notify them
+	b. Encapsulates stock market state (current value)
+	c. Triggers notifications automatically on stockMarketUp() and stockMarketDown() callss
+2. Observer Interface:
+	a.Observer defines the update(String message, double newValue) contract
+	b. Enables loose coupling between subject and observers
+3. Concrete Observer:
+	a. StockBrokerAgency implements the Observer interface
+	b. Each agency displays a formatted message when notified of market changes
+4. Key Methods:
+	a. addObserver(Observer o) – subscribes a new agency
+	b. removeObserver(Observer o) – unsubscribes an existing agency
+	c. stockMarketUp(double newValue) / stockMarketDown(double newValue) – simulate market movements 
+	and trigger notifications
+	d. getObserverCount() – utility method for testing subscription status
+5. Testing:
+	a. Comprehensive JUnit 5 test suite verifies:
+		- Proper subscription and unsubscription behavior
+		- Correct notification dispatch to all registered observers
+		- That unsubscribed observers receive no further updates
+		- Accurate stock value updates after each market movement
+	b. Console output capture ensures messages match expected format
+6. Design Pattern Benefits:
+	a. Loose coupling: StockAgent knows only the Observer interface, not concrete agency implementations
+	b. Open/Closed Principle: New agency types can be added without modifying existing code
+	c. Runtime flexibility: Observers can subscribe/unsubscribe dynamically
+	d. Broadcast communication: One state change triggers multiple updates automatically
 
 ## Level 3
 
